@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Mavjud Kurslar</h2>
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="{% url 'course_detail' course.id %}"
+                           class="text-primary text-decoration-none">
+                            {{ course.title }}
+                        </a>
+                    </h5>
+                    <p class="card-text">{{ course.description }}</p>
+                    <p class="fw-bold">Narxi: {{ course.price }} so'm</p>
+                    <small class="text-muted">Talabalar soni: {{ course.students.count }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content%}
